@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 const DOCS_HOST = 'docs.bibi.shushu.tw';
 const MAIN_HOST = 'bibi.shushu.tw';
 
+// 文件已併入主站（/docs），舊的 docs 子網域一律導回主站，保留舊連結相容。
 export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   const hostname = (
@@ -12,17 +13,8 @@ export function proxy(req: NextRequest) {
   ).split(':')[0];
 
   if (hostname === DOCS_HOST) {
-    if (pathname === '/') {
-      return NextResponse.redirect(`https://${DOCS_HOST}/docs`, 308);
-    }
-    if (pathname.startsWith('/docs') || pathname.startsWith('/api/search')) {
-      return NextResponse.next();
-    }
-    return NextResponse.redirect(`https://${MAIN_HOST}${pathname}${search}`, 308);
-  }
-
-  if (hostname === MAIN_HOST && pathname.startsWith('/docs')) {
-    return NextResponse.redirect(`https://${DOCS_HOST}${pathname}${search}`, 308);
+    const target = pathname === '/' ? '/docs' : pathname;
+    return NextResponse.redirect(`https://${MAIN_HOST}${target}${search}`, 308);
   }
 
   return NextResponse.next();
