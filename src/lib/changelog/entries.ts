@@ -28,6 +28,7 @@ export const RELEASES: Release[] = [
       { kind: "new", text: "兌換所新增「自訂數量」按鈕，想換幾份自己填。" },
       { kind: "tune", text: "黃金存摺調整金價波動範圍，每日價格改在基準價上下 4% 之間。" },
       { kind: "fix", text: "雪晶石在背包看不到、/賣出 選不到的問題。" },
+      { kind: "fix", text: "兌換到限定稱號的公告，顯示成回覆一則「無法載入訊息」的問題。" },
     ],
     docs: { label: "黃金存摺", href: "/docs/economy/transfer-deposit" },
   },
