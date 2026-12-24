@@ -28,6 +28,11 @@ export const ORES: Record<string, MineralDef> = {
   magic_crystal: { name: "魔晶礦", emoji: "🔮", rarity: "傳說", price: 1000 },
 };
 
+/** 活動限定礦石（bot 端在 events.json）。只在持有時顯示，不列進常駐礦袋清單。 */
+export const EVENT_ORES: Record<string, MineralDef> = {
+  snow_crystal: { name: "雪晶石", emoji: "❄️", rarity: "限定", price: 500 },
+};
+
 export const FISH: Record<string, MineralDef> = {
   small_fish: { name: "小雜魚", emoji: "🐟", rarity: "普通", price: 5 },
   crucian: { name: "鯽魚", emoji: "🎣", rarity: "普通", price: 15 },
@@ -808,6 +813,7 @@ export const GUILD_WAREHOUSE_ITEMS: Record<string, MineralDef> = {
 export function itemLabel(id: string): string {
   const def =
     ORES[id] ||
+    EVENT_ORES[id] ||
     FISH[id] ||
     CRAFT_MATERIALS[id] ||
     GUILD_WAREHOUSE_ITEMS[id] ||
