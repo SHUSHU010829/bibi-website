@@ -1,0 +1,125 @@
+// 更新日誌的資料來源。bot 功能上線時在最上面加一筆，/changelog 會自動呈現。
+// main 分支只寫已上線的更新；還沒上線的寫在 develop 分支。
+
+export type ChangeKind = "new" | "tune" | "fix";
+
+export const CHANGE_KIND_LABELS: Record<ChangeKind, string> = {
+  new: "新功能",
+  tune: "調整",
+  fix: "修正",
+};
+
+export type Release = {
+  /** 上線日期，YYYY-MM-DD */
+  date: string;
+  title: string;
+  items: { kind: ChangeKind; text: string }[];
+  /** 相關文件頁 */
+  docs?: { label: string; href: string };
+};
+
+export const RELEASES: Release[] = [
+  {
+    date: "2026-12-24",
+    title: "🎄 聖誕挖礦節",
+    items: [
+      { kind: "new", text: "限定礦石「❄️ 雪晶石」混入礦坑，挖礦幸運 +5%，掉落到 12/26 晚上 12 點為止。" },
+      { kind: "new", text: "雪晶石可到 /兌換所 換鑽石、CD 縮短券、連續通行證、逼幣與限定稱號「Merry Christmas」，兌換到 12/31 截止。" },
+      { kind: "new", text: "兌換所新增「自訂數量」按鈕，想換幾份自己填。" },
+      { kind: "tune", text: "黃金存摺調整金價波動範圍，每日價格改在基準價上下 4% 之間。" },
+      { kind: "fix", text: "雪晶石在背包看不到、/賣出 選不到的問題。" },
+    ],
+    docs: { label: "黃金存摺", href: "/docs/economy/transfer-deposit" },
+  },
+  {
+    date: "2026-12-22",
+    title: "穩定性修正",
+    items: [
+      { kind: "fix", text: "賭場圖片有時出不來的問題。" },
+      { kind: "fix", text: "樂透開獎時就算圖片畫不出來，也會改用文字公告中獎號碼。" },
+      { kind: "fix", text: "部分食物效果顯示成英文代碼的問題。" },
+    ],
+  },
+  {
+    date: "2026-12-21",
+    title: "每日 99 書單加入 Readmoo",
+    items: [{ kind: "new", text: "每天的 99 元書單除了 Kobo，現在也會推播 Readmoo。" }],
+  },
+  {
+    date: "2026-12-16",
+    title: "魔王難度自動調整",
+    items: [
+      { kind: "tune", text: "魔王血量會依大家實際打得多輕鬆慢慢加碼，打不贏就退回一些。" },
+      { kind: "tune", text: "預估血量時，平日場與週末場的出席率分開計算，沒趕上出手的常客也會算進去。" },
+    ],
+  },
+  {
+    date: "2026-12-11",
+    title: "Kobo 每日 99 書單推播",
+    items: [{ kind: "new", text: "每天把當天的 Kobo 99 元電子書推播到頻道。" }],
+  },
+  {
+    date: "2026-11-15",
+    title: "/提醒 上線",
+    items: [
+      { kind: "new", text: "/提醒 新增：時間到私訊你，支援「30分鐘後」「明天 9:00」這類說法，也能重複、提前提醒與追加提醒。" },
+      { kind: "new", text: "/提醒 揪團：公開活動訊息，按鈕加入，時間到一起提醒。" },
+      { kind: "new", text: "/提醒 列表：查看、調整、刪除或退出提醒。" },
+    ],
+  },
+  {
+    date: "2026-11-09",
+    title: "魔王改版",
+    items: [
+      { kind: "new", text: "魔王改為分段血條，每打爆一條立刻分獎勵，並觸發 60 秒「破條爆發」增傷。" },
+      { kind: "new", text: "新增 /魔王 戰績，可看自己最近 10 場的輸出與出席率。" },
+      { kind: "tune", text: "移除出刀冷卻，連擊上限由 3 提高到 5。" },
+      { kind: "tune", text: "魔王逃走時，仍會依打爆的血條比例發排名獎勵。" },
+      { kind: "tune", text: "11/10 起，魔王戰訊息提到玩家時不再發出通知。" },
+    ],
+  },
+  {
+    date: "2026-10-30",
+    title: "/分享 支援 X 與 IG",
+    items: [
+      { kind: "tune", text: "/脆 改名為 /分享。" },
+      { kind: "new", text: "/分享 支援 X 與 Instagram 連結，會去掉追蹤碼並顯示預覽。" },
+    ],
+  },
+  {
+    date: "2026-10-17",
+    title: "背包修正",
+    items: [{ kind: "fix", text: "活動限定魚太多時，背包無法切換到釣魚分類的問題。" }],
+  },
+  {
+    date: "2026-10-02",
+    title: "倒數新增期間提醒",
+    items: [
+      { kind: "new", text: "/倒數 新增「期間提醒」：在指定期間內固定間隔提醒，預設只在 09:00–22:00 發送。" },
+    ],
+  },
+  {
+    date: "2026-09-25",
+    title: "兌換所一鍵換完",
+    items: [{ kind: "new", text: "兌換所新增「全部換」按鈕。" }],
+  },
+  {
+    date: "2026-09-21",
+    title: "討伐道具",
+    items: [
+      { kind: "new", text: "新增討伐道具：粗製炸藥包、熔岩燃燒彈、封魔雷符，與封魔彈藥一起放在 /合成 的「討伐」分類。" },
+      { kind: "new", text: "個人攻擊事件更容易觸發，新增「爆氣全開」與「戰神附體」。" },
+      { kind: "tune", text: "魔王怒氣累積變慢，改為每 40 刀升 1 級。" },
+      { kind: "tune", text: "9/29 起，道具的弱化效果同一種不疊加，不同種相乘。" },
+    ],
+  },
+  {
+    date: "2026-09-15",
+    title: "魔王戰調整",
+    items: [
+      { kind: "new", text: "召喚場新增「反攻號角」與隨機攻擊事件。" },
+      { kind: "tune", text: "封魔彈藥改為身上最多存 1 個，用掉就能再做。" },
+      { kind: "tune", text: "魔王回血的頻率降低，脫戰回血每場最多 5 次。" },
+    ],
+  },
+];
