@@ -10,8 +10,8 @@ export const CHANGE_KIND_LABELS: Record<ChangeKind, string> = {
 };
 
 export type Release = {
-  /** 上線日期，YYYY-MM-DD */
-  date: string;
+  /** 上線日期，YYYY-MM-DD；還沒上線就不填（只在 develop 出現） */
+  date?: string;
   title: string;
   items: { kind: ChangeKind; text: string }[];
   /** 相關文件頁 */
@@ -19,6 +19,18 @@ export type Release = {
 };
 
 export const RELEASES: Release[] = [
+  {
+    title: "🏘️ 逼逼鎮開張",
+    items: [
+      { kind: "new", text: "新指令 /鎮：用行動力出勤，挖礦、釣魚、地下城、打工都在這裡，不用再等冷卻。" },
+      { kind: "new", text: "出勤分三段，看清楚風險再決定要不要深入。" },
+      { kind: "new", text: "任務板、委託版（代修、便當、收購）、商隊，以及盜賊／捕快／良民身分。" },
+      { kind: "new", text: "挑戰出勤與週排行，第一名拿一週限定稱號。" },
+      { kind: "tune", text: "CD 縮短券與體力藥水下架，連續通行證改成行動力補給。" },
+      { kind: "tune", text: "作物熟後至少 24 小時才腐壞；同一物品大量賣給系統會逐步打折。" },
+    ],
+    docs: { label: "逼逼鎮", href: "/docs/town" },
+  },
   {
     date: "2026-12-24",
     title: "🎄 聖誕挖礦節",
