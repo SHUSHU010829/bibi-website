@@ -99,6 +99,14 @@ export const RELEASES: Release[] = [
     ],
   },
   {
+    date: "2026-10-20",
+    title: "魔王血量與討伐道具調整",
+    items: [
+      { kind: "tune", text: "魔王血量大幅調高，10/26 再回調一部分。" },
+      { kind: "tune", text: "熔岩燃燒彈等討伐道具改為固定傷害，粗製炸藥包的庫存與單場上限改為 3 個。" },
+    ],
+  },
+  {
     date: "2026-10-17",
     title: "背包修正",
     items: [{ kind: "fix", text: "活動限定魚太多時，背包無法切換到釣魚分類的問題。" }],
