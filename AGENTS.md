@@ -14,3 +14,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - 特別留意**錯誤／例外路徑**（材料不足、庫存不足、找不到項目）——bug 最常出現在這裡，因為平常的 happy path 有轉名稱，錯誤訊息卻直接內插 id 或 key。
 - 數量／材料清單（`xxx ×5`）也要用中文名，不能用 id。
 - 送出前自我檢查：搜尋字串樣板裡有沒有 snake_case 的識別字漏接名稱表（例如 `grep -nE '[a-z]+_[a-z_]+' 你改動的使用者可見字串`），確認每個都已轉成中文。
+
+# bot 功能有更新時，網站要一起更新
+
+bot（`bibi-bot`）的玩家可見功能有新增或改動時，同一輪要更新這個 repo：
+
+- 更新日誌：在 `src/lib/changelog/entries.ts` 最上面加一筆（`/changelog` 頁面自動呈現）。用玩家看得懂的話寫，不寫程式細節，也不寫可被利用的漏洞手法。
+- 受影響的文件（`content/docs`）與名稱表（`src/lib/dashboard/botDefs.ts`）。
+- `main` 只放已上線的內容；bot 還沒上線的功能先寫在 `develop` 分支。

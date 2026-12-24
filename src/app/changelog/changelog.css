@@ -1,0 +1,98 @@
+.dash-root .cl-frame {
+  max-width: 920px;
+}
+
+.dash-root .cl-head h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 34px;
+  letter-spacing: -0.01em;
+}
+.dash-root .cl-head p {
+  margin: 4px 0 0;
+  color: var(--ink-3);
+}
+
+.dash-root .cl-list,
+.dash-root .cl-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dash-root .cl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dash-root .cl-release {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.dash-root .cl-date {
+  padding-top: 20px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.dash-root .cl-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 18px 20px;
+}
+.dash-root .cl-card h2 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 20px;
+}
+.dash-root .cl-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dash-root .cl-card li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+.dash-root .cl-kind {
+  flex-shrink: 0;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.dash-root .cl-kind-new {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.dash-root .cl-kind-tune {
+  border-color: var(--accent-2);
+  color: var(--accent);
+}
+.dash-root .cl-docs {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .dash-root .cl-release {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .dash-root .cl-date {
+    padding: 0 4px;
+  }
+}

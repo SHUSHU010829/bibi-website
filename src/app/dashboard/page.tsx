@@ -59,6 +59,7 @@ import {
 } from "@/lib/dashboard/profile";
 import {
   ORES,
+  EVENT_ORES,
   FISH,
   PICKAXES,
   RODS,
@@ -1192,6 +1193,10 @@ function FoodStockpileView({ food }: { food: FoodStockpile }) {
 
 function BackpackView({ bag }: { bag: BackpackSummary }) {
   const oreEntries = Object.entries(ORES);
+  const heldOreEntries = [
+    ...oreEntries,
+    ...Object.entries(EVENT_ORES).filter(([id]) => (bag.oreBag[id] ?? 0) > 0),
+  ];
   const fishEntries = Object.entries(FISH);
   const cropEntries = Object.entries(CROPS);
   const seedEntries = Object.entries(SEEDS);
@@ -1251,7 +1256,7 @@ function BackpackView({ bag }: { bag: BackpackSummary }) {
         <div className="d-card">
           <CardHead title="目前持有" sub="CARRYING" />
           <div className="d-row-list">
-            {oreEntries.map(([id, info]) => (
+            {heldOreEntries.map(([id, info]) => (
               <div key={id} className="d-list-row">
                 <span className="d-list-key">
                   <span className="d-emoji">{info.emoji}</span>

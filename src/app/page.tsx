@@ -32,6 +32,7 @@ export default function Home() {
             <a href="/docs" target="_blank" rel="noreferrer">
               查看文件 <span className="arr" aria-hidden>↗</span>
             </a>
+            <Link href="/changelog">更新日誌</Link>
             <a href="/dashboard" target="_blank" rel="noreferrer">
               DashBoard <span className="arr" aria-hidden>↗</span>
             </a>
@@ -115,6 +116,7 @@ export default function Home() {
           </div>
           <div className="foot-links">
             <a href="/docs" target="_blank" rel="noreferrer">查看文件</a>
+            <Link href="/changelog">更新日誌</Link>
             <a href="#donate">抖內</a>
             <a href="/dashboard" target="_blank" rel="noreferrer">DashBoard</a>
             <a href={INVITE_URL} target="_blank" rel="noreferrer">Discord</a>

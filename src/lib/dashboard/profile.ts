@@ -20,6 +20,8 @@ import {
   PICKAXES,
   RODS,
   WEAPONS,
+  ORES,
+  EVENT_ORES,
   QUEST_ASSIGNMENT,
   type BadgeDef,
   type GuildClubLevelDef,
@@ -448,7 +450,7 @@ export async function getBackpack(
   const d = doc as Record<string, unknown>;
   const backpack = (d.backpack as Record<string, number>) ?? {};
   // backpack 同時放礦石 + 肥料；拆給 UI 顯示更乾淨
-  const oreKeys = new Set(["stone", "coal", "iron", "gold", "diamond", "magic_crystal"]);
+  const oreKeys = new Set([...Object.keys(ORES), ...Object.keys(EVENT_ORES)]);
   const oreBag: Record<string, number> = {};
   const fertilizers: Record<string, number> = {};
   for (const [k, v] of Object.entries(backpack)) {

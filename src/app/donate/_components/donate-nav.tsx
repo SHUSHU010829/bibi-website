@@ -14,6 +14,7 @@ const LINKS: NavLink[] = [
   { label: "能玩什麼", href: "/#features" },
   { label: "抖內支持", href: "/#donate" },
   { label: "查看文件", href: "/docs", external: true, arrow: true },
+  { label: "更新日誌", href: "/changelog" },
   { label: "DashBoard", href: "/dashboard", external: true, arrow: true },
 ];
 
