@@ -20,6 +20,16 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    date: "2026-12-27",
+    title: "伺服器設定頁",
+    items: [
+      { kind: "new", text: "管理員可以在網站上開關功能，並選擇每一種通知要發到哪個頻道。" },
+      { kind: "new", text: "可以限制某一類指令只能在特定頻道使用。" },
+      { kind: "new", text: "機器人開始支援其他伺服器，逼幣、等級、背包等資料每個伺服器分開。目前只開放給獲准的伺服器。" },
+    ],
+    docs: { label: "伺服器設定", href: "/docs/server-settings" },
+  },
+  {
     date: "2026-12-26",
     title: "賭場下注上限與定存利率",
     items: [

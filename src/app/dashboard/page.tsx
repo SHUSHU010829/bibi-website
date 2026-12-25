@@ -162,6 +162,9 @@ function TopNav({
             <Link href="/leaderboard" className="d-btn d-btn-ghost">
               排行榜
             </Link>
+            <Link href="/servers" className="d-btn d-btn-ghost">
+              伺服器設定
+            </Link>
             {isAdmin && (
               <Link href="/admin" className="d-btn d-btn-ghost">
                 Admin
