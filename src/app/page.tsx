@@ -120,6 +120,8 @@ export default function Home() {
             <a href="#donate">抖內</a>
             <a href="/dashboard" target="_blank" rel="noreferrer">DashBoard</a>
             <a href={INVITE_URL} target="_blank" rel="noreferrer">Discord</a>
+            <Link href="/terms">服務條款</Link>
+            <Link href="/privacy">隱私權政策</Link>
           </div>
         </div>
       </footer>

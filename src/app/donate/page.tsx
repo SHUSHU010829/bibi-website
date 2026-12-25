@@ -113,6 +113,8 @@ export default async function DonatePage() {
             <p className="notice">
               本站僅取得 Discord <code>identify</code> 權限（你的 ID、使用者名稱與頭像），不會讀取訊息或加入伺服器的資訊。
               付款由綠界 / 歐付寶處理，逼逼機器人本身不接觸信用卡資訊。
+              贊助前請先閱讀<Link href="/terms" style={{ textDecoration: "underline" }}>服務條款</Link>與
+              <Link href="/privacy" style={{ textDecoration: "underline" }}>隱私權政策</Link>。
             </p>
           </div>
         </div>

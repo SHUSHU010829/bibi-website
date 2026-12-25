@@ -456,7 +456,7 @@
 .lp .lp-foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .lp .lp-foot .copy { font-size: 13px; color: var(--ink-3); }
 .lp .lp-foot .copy b { color: var(--ink-2); font-weight: 500; }
-.lp .foot-links { display: flex; gap: 22px; }
+.lp .foot-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .lp .foot-links a { font-size: 13px; color: var(--ink-3); transition: color .15s; }
 .lp .foot-links a:hover { color: var(--ink); }
 
