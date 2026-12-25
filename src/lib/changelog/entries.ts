@@ -20,6 +20,12 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    date: "2026-12-26",
+    title: "調整射龍門賠率",
+    items: [{ kind: "tune", text: "射龍門調整了賠率。" }],
+    docs: { label: "射龍門", href: "/docs/casino/dragon-gate" },
+  },
+  {
     date: "2026-12-24",
     title: "🎄 聖誕挖礦節",
     items: [
