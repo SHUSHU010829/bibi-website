@@ -20,6 +20,15 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    title: "🧨 春節與元宵活動",
+    items: [
+      { kind: "new", text: "新指令 /年獸（2/5–2/12）：每晚拿一條線索，跟大家交換，推出年獸走哪個門、怕什麼，一起守城。" },
+      { kind: "new", text: "守城滿 3 晚可以拿寶箱逼幣和限定稱號「守歲人」。" },
+      { kind: "new", text: "新指令 /燈謎（2/13–2/20）：自己出題考大家，也猜別人的題目，總分第一名拿限定稱號「燈謎狀元」。" },
+    ],
+    docs: { label: "春節與元宵", href: "/docs/spring-festival" },
+  },
+  {
     title: "🏘️ 逼逼鎮開張",
     items: [
       { kind: "new", text: "新指令 /鎮：用行動力出勤，挖礦、釣魚、地下城、打工都在這裡，不用再等冷卻。" },
