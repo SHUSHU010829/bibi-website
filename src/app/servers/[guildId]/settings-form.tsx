@@ -55,7 +55,11 @@ function groupByCategory(channels: ChannelOption[]) {
 export function SettingsForm({ settings }: { settings: GuildSettings }) {
   const [saved, setSaved] = useState(() => toDraft(settings));
   const [draft, setDraft] = useState(saved);
-  const [result, setResult] = useState<SaveResult | null>(null);
+  const [result, setResult] = useState<SaveResult | null>(
+    settings.needsSync
+      ? { ok: true, retry: true, message: "上次儲存後，Discord 的指令選單沒有更新成功，請按「重新同步」。" }
+      : null,
+  );
   const [pending, startTransition] = useTransition();
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
@@ -123,7 +127,7 @@ export function SettingsForm({ settings }: { settings: GuildSettings }) {
 
       <section className="sv-section">
         <h2>功能與通知</h2>
-        <p className="sv-lead">關掉的功能不會出現在指令選單，也不會發公告。玩家資料會保留，重新打開就能接著玩。</p>
+        <p className="sv-lead">關掉的功能不會出現在指令選單，也不會發公告。玩家的逼幣和道具會保留，重新打開就能接著玩。</p>
         <div className="sv-modules">
           {settings.modules.map((m) => {
             const missing = m.requires.filter((key) => !isOn(key)).map((key) => modules.get(key)!.name);
@@ -196,7 +200,7 @@ export function SettingsForm({ settings }: { settings: GuildSettings }) {
       <div className="sv-savebar">
         <span
           role="status"
-          className={result ? (result.ok ? "d-tx-pos" : "d-tx-neg") : undefined}
+          className={result ? (result.ok && !result.retry ? "d-tx-pos" : "d-tx-neg") : undefined}
         >
           {result?.message ?? (dirty ? "有還沒儲存的變更。" : "目前沒有變更。")}
         </span>
@@ -212,10 +216,10 @@ export function SettingsForm({ settings }: { settings: GuildSettings }) {
           <button
             type="button"
             className="d-btn d-btn-discord"
-            disabled={!dirty || pending}
+            disabled={!(dirty || result?.retry) || pending}
             onClick={save}
           >
-            {pending ? "儲存中…" : "儲存設定"}
+            {pending ? "儲存中…" : result?.retry ? "重新同步" : "儲存設定"}
           </button>
         </span>
       </div>

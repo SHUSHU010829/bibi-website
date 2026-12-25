@@ -5,7 +5,12 @@ import { AdminApiError } from "@/lib/admin/fetcher";
 import { saveGuildSettings, type GuildSettingsInput } from "@/lib/admin/guild-settings";
 import { readSession } from "@/lib/donation/session";
 
-export type SaveResult = { ok: boolean; message: string };
+export type SaveResult = {
+  ok: boolean;
+  message: string;
+  /** 設定已儲存，但 Discord 的指令選單沒有更新成功，可以再送一次 */
+  retry?: boolean;
+};
 
 // 權限與內容都由 bot 端即時驗證；這裡只確認登入身分，並且只轉送認得的欄位。
 export async function saveSettingsAction(
@@ -28,7 +33,8 @@ export async function saveSettingsAction(
       ok: true,
       message: commandsSynced
         ? "已儲存，馬上生效。"
-        : "設定已儲存，但 Discord 的指令選單沒有更新成功，請過幾分鐘再儲存一次。",
+        : "設定已儲存，但 Discord 的指令選單沒有更新成功，請過幾分鐘按「重新同步」。",
+      retry: !commandsSynced,
     };
   } catch (err) {
     if (err instanceof AdminApiError) {

@@ -23,6 +23,8 @@ export type ChannelOption = {
 export type GuildSettings = {
   guild: { id: string; name: string; icon: string | null };
   updatedAt: string | null;
+  /** 上次儲存後指令選單沒有更新成功 */
+  needsSync: boolean;
   modules: {
     key: string;
     emoji: string;
