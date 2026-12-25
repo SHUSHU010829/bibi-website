@@ -782,7 +782,7 @@ export function evaluateBadges(level: LevelSummary): BadgeProgressRow[] {
 // Schema 對齊 bibi-bot/src/features/economy/grantCoins.js：每筆收支寫一筆 doc，
 // 欄位 { userId, guildId, amount(signed), source, meta, date("YYYY-MM-DD"
 // in Asia/Taipei), createdAt(Date) }。query 與 bibi-bot/src/features/economy/
-// coinHistory.js 同義——只要篩選/分類/標籤一致，網站才能跟 /我的金流紀錄 對齊。
+// coinHistory.js 同義——只要篩選/分類/標籤一致，網站才能跟 /銀行 金流 對齊。
 
 export type CoinHistoryPeriod = "today" | "week" | "month" | "all";
 export type CoinHistoryDirection = "all" | "in" | "out";

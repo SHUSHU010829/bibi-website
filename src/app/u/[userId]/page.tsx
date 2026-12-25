@@ -88,7 +88,7 @@ function NotPublic({ userId }: { userId: string }) {
       <div style={{ fontSize: 13, color: "var(--ink-3)" }}>
         玩家 <span className="mono">{userId}</span> 沒有把 <code>publicProfile</code> 打開。
         <br />
-        他們可以用 Discord 的 <code>/個人設定</code> 切換為公開。
+        他們可以用 Discord 的 <code>/設定 個人</code> 切換為公開。
       </div>
       <Link
         href="/leaderboard"
