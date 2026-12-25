@@ -21,6 +21,15 @@ export type Release = {
 export const RELEASES: Release[] = [
   {
     date: "2026-12-26",
+    title: "賭場下注上限與定存利率",
+    items: [
+      { kind: "tune", text: "賭場一局最多下注 100 萬逼幣，梭哈與百分比下注會自動降到上限。" },
+      { kind: "tune", text: "逼幣定存與黃金定存的利率調整，已開立的定存照原約定。" },
+    ],
+    docs: { label: "銀行系統", href: "/docs/economy/transfer-deposit" },
+  },
+  {
+    date: "2026-12-26",
     title: "指令整理，更好找了",
     items: [
       { kind: "new", text: "/help 改成依「想做什麼」分類，指令名稱可以直接點來用。輸入舊指令名稱，會告訴你搬到哪裡。" },
