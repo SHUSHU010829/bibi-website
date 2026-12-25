@@ -10,8 +10,8 @@ export const CHANGE_KIND_LABELS: Record<ChangeKind, string> = {
 };
 
 export type Release = {
-  /** 上線日期，YYYY-MM-DD */
-  date: string;
+  /** 上線日期，YYYY-MM-DD；還沒上線就不填（只在 develop 出現） */
+  date?: string;
   title: string;
   items: { kind: ChangeKind; text: string }[];
   /** 相關文件頁 */
@@ -19,6 +19,29 @@ export type Release = {
 };
 
 export const RELEASES: Release[] = [
+  {
+    title: "🧨 春節與元宵活動",
+    items: [
+      { kind: "new", text: "新指令 /年獸（2/5–2/12）：每晚拿一條線索，跟大家交換，推出年獸走哪個門、怕什麼，一起守城。" },
+      { kind: "new", text: "參加守城滿 3 晚可以拿限定稱號「守歲人」和寶箱逼幣（寶箱要加入伺服器滿 7 天、等級 5 以上才能領）。" },
+      { kind: "new", text: "新指令 /燈謎（2/13–2/20）：自己出題考大家，也猜別人的題目，總分第一名拿限定稱號「燈謎狀元」。" },
+    ],
+    docs: { label: "春節與元宵", href: "/docs/spring-festival" },
+  },
+  {
+    title: "🏘️ 逼逼鎮開張",
+    items: [
+      { kind: "new", text: "新指令 /鎮：用行動力出勤，挖礦、釣魚、地下城、打工都在這裡，不用再等冷卻。" },
+      { kind: "new", text: "出勤分三段，看清楚風險再決定要不要深入。" },
+      { kind: "new", text: "任務板、委託版（代修、便當、收購）、商隊，以及盜賊／捕快／良民身分。" },
+      { kind: "new", text: "挑戰出勤與週排行，第一名拿一週限定稱號。" },
+      { kind: "new", text: "四種職業：工匠、廚師、冒險者、行商，各有等級、天賦和專屬好處，練滿拿稱號「鎮上大師」。" },
+      { kind: "new", text: "接力遠征：三個人接力打一趟地城，走完一起分收穫。" },
+      { kind: "tune", text: "CD 縮短券與體力藥水下架，連續通行證改成行動力補給。" },
+      { kind: "tune", text: "作物熟後至少 24 小時才腐壞；同一物品大量賣給系統會逐步打折。" },
+    ],
+    docs: { label: "逼逼鎮", href: "/docs/town" },
+  },
   {
     date: "2026-12-26",
     title: "賭場下注上限與定存利率",
