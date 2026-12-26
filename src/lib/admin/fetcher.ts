@@ -8,7 +8,9 @@
  */
 
 export type AdminFetchOptions = {
-  method?: "GET" | "POST" | "PATCH" | "DELETE";
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  /** 要管理的伺服器，預設是主伺服器 */
+  guildId?: string;
   query?: Record<string, string | number | boolean | undefined | null>;
   body?: unknown;
   cache?: RequestCache;
@@ -48,7 +50,7 @@ export async function adminFetch<T = unknown>(
 ): Promise<T> {
   const botBase = getBotBase();
   const secret = getAdminSecret();
-  const guildId = getAdminGuildId();
+  const guildId = opts.guildId ?? getAdminGuildId();
   if (!botBase || !secret || !guildId) {
     throw new AdminApiError(
       "BOT_API_BASE_URL / DASHBOARD_ADMIN_SECRET / PRIMARY_GUILD_ID 未設定",

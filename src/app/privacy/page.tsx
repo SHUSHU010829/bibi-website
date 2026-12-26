@@ -24,7 +24,8 @@ export default function PrivacyPage() {
         <li><strong>你主動送出的內容：</strong>提醒、倒數、投票與投票選擇、問答作答、活動資訊、情勒文等。</li>
         <li><strong>店家推薦：</strong>你在指定推薦頻道分享的訊息全文、附件連結、地圖連結與作者名稱。</li>
         <li><strong>贊助資料：</strong>Discord ID、金額、付款平台、交易編號、你在付款頁填寫的贊助者名稱與留言，以及回饋發放狀態。我們不會取得信用卡號。</li>
-        <li><strong>網站登入：</strong>用 Discord 登入時，只取得你的 ID、使用者名稱、顯示名稱與頭像，不會取得你的 email 或伺服器清單。</li>
+        <li><strong>伺服器設定：</strong>管理員為伺服器選擇的功能開關、頻道與身分組，以及最後修改的人與時間。</li>
+        <li><strong>網站登入：</strong>用 Discord 登入時，只取得你的 ID、使用者名稱、顯示名稱與頭像，不會取得你的 email，也不會向 Discord 索取你的伺服器清單。開啟伺服器設定頁時，我們只檢查你在機器人已加入的伺服器中有沒有管理權限。</li>
       </ul>
 
       <h2>2. 訊息內容怎麼處理</h2>
@@ -43,6 +44,7 @@ export default function PrivacyPage() {
       <h2>4. 誰會接觸到資料</h2>
       <ul>
         <li><strong>伺服器成員與網站訪客：</strong>機器人的公開訊息、排行榜與公開玩家卡片，會顯示你的名稱、頭像與遊戲成績。贊助達成方案時，伺服器內可能公告你的帳號與贊助金額。</li>
+        <li><strong>伺服器管理員：</strong>可以查看自己伺服器的遊戲紀錄與操作紀錄，並管理該伺服器的設定。</li>
         <li><strong>管理團隊：</strong>為了客服、補發與處理濫用，可以查閱相關紀錄。</li>
         <li><strong>Discord：</strong>機器人與網站登入透過 Discord 運作。</li>
         <li><strong>Anthropic：</strong>推薦頻道的訊息文字會送到 Claude API，用來判斷店名、類別與地區。</li>
