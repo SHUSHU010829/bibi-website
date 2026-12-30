@@ -359,7 +359,7 @@ export const RECIPES: Record<string, RecipeDef> = {
   garden_soup:      { name: "田園蔬菜湯",   emoji: "🍲", buffLabel: "接下來 3 次收成 +30%",                      coalBuffLabel: "接下來 4 次收成 +40%（煤炭烤製）" },
   strawberry_tart:  { name: "草莓塔",       emoji: "🍰", buffLabel: "挖礦幸運 +12%（共 3 次）",                 coalBuffLabel: "挖礦幸運 +16%（共 4 次，煤炭烤製）" },
   harvest_feast:    { name: "豐收盛宴",     emoji: "🥗", buffLabel: "全屬性 +12%（60 分鐘）",                    coalBuffLabel: "全屬性 +18%（90 分鐘，煤炭烤製）" },
-  swift_fish_congee:{ name: "順風魚粥",     emoji: "🥣", buffLabel: "釣魚冷卻 -10%（60 分鐘）",                   coalBuffLabel: "釣魚冷卻 -15%（90 分鐘，煤炭烤製）" },
+  swift_fish_congee:{ name: "順風魚粥",     emoji: "🥣", buffLabel: "水域出勤收穫 +10%（60 分鐘）",                  coalBuffLabel: "水域出勤收穫 +15%（90 分鐘，煤炭烤製）" },
 };
 
 export const FOOD_STORAGE = {
@@ -731,7 +731,7 @@ export const FOOD_BUFF_TYPE_LABELS: Record<string, string> = {
   mine_luck:      "🍀 挖礦幸運",
   all_boost:      "✨ 全屬性",
   fish_fortune:   "🎣 釣魚運",
-  fish_haste:     "🎣 釣魚冷卻",
+  fish_haste:     "🎣 水域出勤收穫",
   farm_yield:     "🌾 收成倍率",
 };
 
