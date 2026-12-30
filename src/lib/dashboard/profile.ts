@@ -887,6 +887,9 @@ export const COIN_SOURCE_LABELS: Record<string, string> = {
   guild_create_refund: "🏰 公會建立返還",
   guild_donate_refund: "🏰 公會捐款返還",
   guild_disband_payout: "🏰 公會解散返還",
+  guild_shop_buy: "🏰 公會商店",
+  feast_host: "🍲 請客",
+  feast_refund: "🍲 請客退款",
   barter_fee: "🔀 物物交換手續費",
   swap_fee: "🔄 物物交換手續費",
   gold_buy: "🪙 買黃金",
@@ -932,6 +935,12 @@ export const COIN_CATEGORIES: { id: string; label: string; sources: string[] }[]
         "expedition_refund",
       ],
     },
+    {
+      id: "guild",
+      label: "🏰 公會",
+      sources: ["guild_create", "guild_donate", "guild_create_refund", "guild_donate_refund", "guild_disband_payout", "guild_shop_buy"],
+    },
+    { id: "feast", label: "🍲 請客", sources: ["feast_host", "feast_refund"] },
     { id: "shop", label: "🛒 商店", sources: ["shop_buy"] },
     {
       id: "market",
