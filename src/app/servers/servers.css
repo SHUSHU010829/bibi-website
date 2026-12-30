@@ -207,6 +207,15 @@ a.sv-guild:hover {
   background: var(--paper-2);
   color: var(--ink);
 }
+.sv-key {
+  padding: 4px 18px 18px;
+}
+.sv-key input {
+  width: 100%;
+}
+.sv-key .sv-savebar-actions {
+  margin-top: 8px;
+}
 .sv-chips {
   list-style: none;
   margin: 0 0 8px;
@@ -250,7 +259,8 @@ a.sv-guild:hover {
   gap: 8px;
   flex-shrink: 0;
 }
-.sv-savebar button:disabled {
+.sv-savebar button:disabled,
+.sv-key button:disabled {
   opacity: 0.45;
   cursor: default;
 }

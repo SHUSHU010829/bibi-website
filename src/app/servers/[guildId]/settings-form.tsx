@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useState, useTransition } from "react";
 import type { ChannelOption, GuildSettings, GuildSettingsInput } from "@/lib/admin/guild-settings";
-import { saveSettingsAction, type SaveResult } from "./actions";
+import { saveSettingsAction, saveSupportKeyAction, type SaveResult } from "./actions";
 
 const DEFAULT = "";
 const OFF = "off";
@@ -155,6 +155,9 @@ export function SettingsForm({ settings }: { settings: GuildSettings }) {
                     onChange={(e) => set("modules", m.key, e.target.checked)}
                   />
                 </label>
+                {on && m.key === "support" && settings.supportKey && (
+                  <SupportKeyField guildId={settings.guild.id} supportKey={settings.supportKey} />
+                )}
                 {on && channels.length + roles.length > 0 && (
                   <details className="sv-details">
                     <summary>通知設定（{channels.length + roles.length}）</summary>
@@ -222,6 +225,81 @@ export function SettingsForm({ settings }: { settings: GuildSettings }) {
             {pending ? "儲存中…" : result?.retry ? "重新同步" : "儲存設定"}
           </button>
         </span>
+      </div>
+    </div>
+  );
+}
+
+function SupportKeyField({
+  guildId,
+  supportKey,
+}: {
+  guildId: string;
+  supportKey: NonNullable<GuildSettings["supportKey"]>;
+}) {
+  const id = useId();
+  const [key, setKey] = useState("");
+  const [result, setResult] = useState<SaveResult | null>(null);
+  const [pending, startTransition] = useTransition();
+
+  function submit(value: string | null) {
+    startTransition(async () => {
+      const r = await saveSupportKeyAction(guildId, value).catch(() => ({
+        ok: false,
+        message: "連線中斷，金鑰沒有儲存，請再試一次。",
+      }));
+      setResult(r);
+      if (r.ok) setKey("");
+    });
+  }
+
+  return (
+    <div className="sv-fields sv-key">
+      <div className="sv-field">
+        <label htmlFor={id}>
+          <strong>Claude API 金鑰</strong>
+          <small>
+            {supportKey.hint
+              ? `使用中，結尾是 ${supportKey.hint}。填新的會取代。`
+              : "還沒填。客服問答要有自己的金鑰才會運作，費用由金鑰的擁有者支付。"}
+          </small>
+        </label>
+        <div>
+          <input
+            id={id}
+            type="password"
+            className="d-resolve-input"
+            autoComplete="off"
+            placeholder="sk-ant-…"
+            value={key}
+            disabled={!supportKey.available || pending}
+            onChange={(e) => setKey(e.target.value)}
+          />
+          <div className="sv-savebar-actions">
+            {supportKey.hint && (
+              <button
+                type="button"
+                className="d-btn d-btn-ghost"
+                disabled={pending}
+                onClick={() => submit(null)}
+              >
+                移除金鑰
+              </button>
+            )}
+            <button
+              type="button"
+              className="d-btn d-btn-discord"
+              disabled={!key.trim() || pending}
+              onClick={() => submit(key.trim())}
+            >
+              {pending ? "確認中…" : "儲存金鑰"}
+            </button>
+          </div>
+          {!supportKey.available && <small className="sv-warn">目前還沒開放填金鑰，請聯絡機器人開發者。</small>}
+          <small role="status" className={result && !result.ok ? "sv-warn" : undefined}>
+            {result?.message}
+          </small>
+        </div>
       </div>
     </div>
   );
