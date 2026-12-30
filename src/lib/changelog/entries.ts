@@ -35,6 +35,15 @@ export const RELEASES: Release[] = [
     docs: { label: "逼逼鎮", href: "/docs/town" },
   },
   {
+    date: "2026-12-30",
+    title: "標記機器人就能問指令",
+    items: [
+      { kind: "new", text: "在頻道標記逼逼機器人並寫上問題，它會直接回答指令和玩法怎麼用。每 30 秒一題，每人 24 小時內最多 20 題。" },
+      { kind: "new", text: "回報問題、許願和其他建議的單會先由 AI 客服閱讀：使用問題直接回答，錯誤與許願整理後交給管理員，有結果會在單裡通知你。申訴檢舉不會交給 AI。" },
+    ],
+    docs: { label: "客服與投票", href: "/docs/community" },
+  },
+  {
     date: "2026-12-27",
     title: "伺服器設定頁",
     items: [

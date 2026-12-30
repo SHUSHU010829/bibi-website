@@ -55,6 +55,8 @@ export type GuildSettings = {
   }[];
   commandChannels: { key: string; module: string | null; name: string; value: string[] }[];
   maxCommandChannels: number;
+  /** 客服用的 Claude 金鑰；主伺服器不用填，是 null。available＝機器人目前能不能保存金鑰 */
+  supportKey?: { hint: string | null; available: boolean } | null;
   options: { channels: ChannelOption[]; roles: { id: string; name: string }[] };
 };
 
@@ -81,5 +83,13 @@ export function saveGuildSettings(userId: string, guildId: string, body: GuildSe
     method: "PUT",
     guildId,
     body,
+  });
+}
+
+export function saveSupportKey(userId: string, guildId: string, key: string | null) {
+  return adminFetch<{ hint: string | null }>("/api/v1/guild-settings/support-key", userId, {
+    method: "PUT",
+    guildId,
+    body: { key },
   });
 }
