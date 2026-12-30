@@ -875,6 +875,7 @@ export const COIN_SOURCE_LABELS: Record<string, string> = {
   farm_sell: "🌾 賣作物",
   farm_raid: "🌾 農場掠奪",
   farm_raid_trap: "🪤 農場陷阱",
+  farm_trap_block: "🪤 陷阱擋下怪物",
   farm_expand: "🌾 擴建農場",
   boss_loot: "🐲 BOSS 掉落",
   boss_killer: "🐲 BOSS 尾刀",
