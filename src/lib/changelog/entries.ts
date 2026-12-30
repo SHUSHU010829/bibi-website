@@ -20,6 +20,25 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    title: "🍲 我請客",
+    items: [
+      { kind: "new", text: "/活動 請客：出錢開一桌，大家按按鈕入座，坐的人越多，上的菜越好。" },
+      { kind: "new", text: "三種檔次：小菜 5 萬、辦桌 20 萬、流水席 100 萬。流水席可以自己取桌名。" },
+      { kind: "new", text: "別人開的小菜可以補差價加菜，一起升級成辦桌。" },
+      { kind: "new", text: "本週金主榜，每週一重新計算。" },
+    ],
+    docs: { label: "請客", href: "/docs/activities#請客" },
+  },
+  {
+    title: "🛒 公會商店",
+    items: [
+      { kind: "new", text: "公會面板多了商店，每週一換三樣，成員付大約七折，差額由公會金庫出。" },
+      { kind: "new", text: "公會限定：稀有魚餌整包買、30 天公會限定顏色。" },
+      { kind: "new", text: "入會滿 72 小時就能買，每人每週有限購。" },
+    ],
+    docs: { label: "公會商店", href: "/docs/guild/shop" },
+  },
+  {
     title: "🧨 春節與元宵活動",
     items: [
       { kind: "new", text: "新指令 /年獸（2/5–2/12）：每晚拿一條線索，跟大家交換，推出年獸走哪個門、怕什麼，一起守城。" },
