@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { CHANGE_KIND_LABELS, RELEASES } from "@/lib/changelog/entries";
 
-function fmtDate(date: string): string {
+function fmtDate(date?: string): string {
+  if (!date) return "即將推出";
   const [y, m, d] = date.split("-");
   return `${y} 年 ${Number(m)} 月 ${Number(d)} 日`;
 }
 
 export default function ChangelogPage() {
-  const releases = [...RELEASES].sort((a, b) => b.date.localeCompare(a.date));
+  // 沒有日期的是還沒上線的，排在最前面
+  const releases = [...RELEASES].sort((a, b) =>
+    (b.date ?? "9999").localeCompare(a.date ?? "9999"),
+  );
 
   return (
     <>

@@ -41,7 +41,7 @@ export const DONATION_TIERS: DonationTier[] = [
     coins: 2000,
     perks: [
       "2,000 金幣起（依金額遞增）",
-      "CD 縮短券 × 5",
+      "行動力補給 × 1",
       "贈舒人身分組（30 天）",
       "挖礦 luck +5%（30 天）",
     ],
