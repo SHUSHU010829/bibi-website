@@ -10,8 +10,8 @@ export const CHANGE_KIND_LABELS: Record<ChangeKind, string> = {
 };
 
 export type Release = {
-  /** 上線日期，YYYY-MM-DD */
-  date: string;
+  /** 上線日期，YYYY-MM-DD；還沒上線就不填（只在 develop 出現） */
+  date?: string;
   title: string;
   items: { kind: ChangeKind; text: string }[];
   /** 相關文件頁 */
@@ -19,6 +19,26 @@ export type Release = {
 };
 
 export const RELEASES: Release[] = [
+  {
+    date: "2027-01-08",
+    title: "🏘️ 逼逼鎮開張",
+    items: [
+      { kind: "new", text: "新指令 /鎮：用行動力出勤，挖礦、釣魚、地下城、打工都在這裡，不用再等冷卻。" },
+      { kind: "new", text: "出勤分三段，看清楚風險再決定要不要深入。" },
+      { kind: "new", text: "任務板、委託版（代修、便當、收購）、商隊，以及盜賊／捕快／良民身分。" },
+      { kind: "new", text: "挑戰出勤與週排行，第一名拿一週限定稱號。" },
+      { kind: "new", text: "四種職業：工匠、廚師、冒險者、行商，各有等級、天賦和專屬好處，練滿拿稱號「鎮上大師」。" },
+      { kind: "new", text: "接力遠征：三個人接力打一趟地城，走完一起分收穫。" },
+      { kind: "new", text: "鎮口怪事：每週三、日晚上 8 點，聊天頻道會出現小事件，按一下就能參加，沒玩過也可以。" },
+      { kind: "new", text: "歸鎮禮：停玩 30 天以上的人回來，打開 /鎮 就能看這段時間改了什麼，並分三個出勤日領禮。" },
+      { kind: "tune", text: "邀請獎勵改成朋友留下來才發：待滿 7 天發第一筆，滿 30 天發第二筆，朋友自己也多一份。" },
+      { kind: "new", text: "邀請朋友多了特殊獎勵：兩人各拿限定稱號，邀請人再拿商店買不到的名字顏色，一起打完接力遠征還有行動力補給。" },
+      { kind: "tune", text: "新手從第一次出勤那天起分天開放功能，以前玩過的人一開始就全部開放。" },
+      { kind: "tune", text: "CD 縮短券與體力藥水下架，連續通行證改成行動力補給。" },
+      { kind: "tune", text: "作物熟後至少 24 小時才腐壞；同一物品大量賣給系統會逐步打折。" },
+    ],
+    docs: { label: "逼逼鎮", href: "/docs/town" },
+  },
   {
     date: "2026-12-30",
     title: "逼逼有自己的日常了",
